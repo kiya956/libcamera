@@ -521,14 +521,23 @@ bool PipelineHandlerICamHal::match(DeviceEnumerator *enumerator)
 	/*
 	 * The HAL lists every sensor of its profile, present or not, and may
 	 * list one sensor several times. Keep the first entry of each sensor
-	 * that has an entity in the IPU6 media graph.
+	 * that has an entity in the IPU6 or IPU7 media graph.
 	 */
-	DeviceMatch dm("intel-ipu6");
 #ifdef ICAMHAL_OLD_LIBCAMERA
 	/* registerCamera() requires the handler to own a media device. */
+	DeviceMatch dm("intel-ipu6");
 	MediaDevice *media = acquireMediaDevice(enumerator, dm);
+	if (!media) {
+		DeviceMatch dm7("intel-ipu7");
+		media = acquireMediaDevice(enumerator, dm7);
+	}
 #else
+	DeviceMatch dm("intel-ipu6");
 	std::shared_ptr<MediaDevice> mediaRef = enumerator->search(dm);
+	if (!mediaRef) {
+		DeviceMatch dm7("intel-ipu7");
+		mediaRef = enumerator->search(dm7);
+	}
 	MediaDevice *media = mediaRef.get();
 #endif
 	std::set<std::string> seen;
