@@ -627,6 +627,16 @@ int CameraSensorLegacy::initProperties()
 
 		mountingOrientation_ = mountingOrientation.value_or(Orientation::Rotate0);
 
+		/*
+		 * The ov08x40 on the supported IPU7 laptops is mounted upside
+		 * down, but the firmware reports a rotation of 0. Compensate
+		 * until the kernel reports the right value.
+		 */
+		if (mountingOrientation && model_ == "ov08x40" && propertyValue == 0) {
+			propertyValue = 180;
+			mountingOrientation_ = Orientation::Rotate180;
+		}
+
 		properties_.set(properties::Rotation, propertyValue);
 	} else {
 		LOG(CameraSensor, Warning)
