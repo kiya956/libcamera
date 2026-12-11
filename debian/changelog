@@ -1,3 +1,13 @@
+libcamera-softisp (0.7.1-0softisp6) noble; urgency=medium
+
+  * Metapackage: depend on libspa-0.2-libcamera-softisp instead of
+    recommending it, since the colour/format fixes live in the plugin.
+  * ov08x40: only use the full-size sensor mode (the binned modes give CSI-2
+    frame errors on IPU7, i.e. white frames at low resolutions) and report the
+    sensor as mounted upside down (the firmware reports 0).
+
+ -- ChunAn Wu <an.wu@canonical.com>  Fri, 11 Dec 2026 19:45:00 +0800
+
 libcamera-softisp (0.7.1-0softisp5) noble; urgency=medium
 
   * Add the ov08x40 sensor helper and a first-pass tuning file (Intel IPU7

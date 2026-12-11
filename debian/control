@@ -33,13 +33,13 @@ Section: metapackages
 Depends: libcamera-softisp0.7 (>= ${source:Version}),
          libcamera-softisp-ipa (>= ${source:Version}),
          libcamera-softisp-tools (>= ${source:Version}),
+         libspa-0.2-libcamera-softisp,
          ${misc:Depends}
-Recommends: libspa-0.2-libcamera-softisp
 Conflicts: ipu6-libcamera
 Description: libcamera with software ISP (metapackage)
  Installs the libcamera 0.7 software ISP stack: the library, IPA modules with
- sensor tuning, and the cam tool. Install libspa-0.2-libcamera-softisp as well
- for PipeWire/Chrome camera support.
+ sensor tuning, the cam tool and the PipeWire plugin (libspa-0.2-libcamera-softisp)
+ for Chrome/PipeWire camera support.
  .
  This stack is mutually exclusive with the libcamera 0.3 + icamhal stack.
 
