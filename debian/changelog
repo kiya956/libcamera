@@ -1,3 +1,12 @@
+libcamera-softisp (0.7.1-0softisp7) noble; urgency=medium
+
+  * libcamera-softisp-ipa: re-trigger udev for the dma_heap device on install,
+    so the uaccess rule takes effect without a reboot. Without access to
+    /dev/dma_heap/system the software ISP is disabled and PipeWire/Chrome see
+    no camera formats.
+
+ -- ChunAn Wu <an.wu@canonical.com>  Fri, 11 Dec 2026 22:40:00 +0800
+
 libcamera-softisp (0.7.1-0softisp6) noble; urgency=medium
 
   * Metapackage: depend on libspa-0.2-libcamera-softisp instead of

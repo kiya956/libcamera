@@ -1,0 +1,12 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = configure ] && [ -x /bin/udevadm ]; then
+	udevadm control --reload 2>/dev/null || true
+	# Apply the dma_heap access rule to the already existing device node.
+	udevadm trigger --action=change --subsystem-match=dma_heap 2>/dev/null || true
+fi
+
+#DEBHELPER#
+
+exit 0
