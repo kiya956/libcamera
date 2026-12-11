@@ -645,8 +645,18 @@ int SimpleCameraData::init()
 	 * media bus format and size supported by the sensor.
 	 */
 	for (unsigned int code : sensor_->mbusCodes()) {
-		for (const Size &size : sensor_->sizes(code))
+		const std::vector<Size> sizes = sensor_->sizes(code);
+
+		for (const Size &size : sizes) {
+			/*
+			 * The ov08x40 binned modes produce CSI-2 frame errors on
+			 * IPU7 and corrupt frames, so only use the full-size mode.
+			 */
+			if (sensor_->model() == "ov08x40" && size != sizes.back())
+				continue;
+
 			tryPipeline(code, size);
+		}
 	}
 
 	if (configs_.empty()) {
