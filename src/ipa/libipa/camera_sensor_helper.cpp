@@ -663,6 +663,19 @@ public:
 };
 REGISTER_CAMERA_SENSOR_HELPER("ov02c10", CameraSensorHelperOv02c10)
 
+class CameraSensorHelperOv08x40 : public CameraSensorHelper
+{
+public:
+	CameraSensorHelperOv08x40()
+	{
+		/* 10-bit black level 64 expressed as a 16-bit value. */
+		blackLevel_ = 4096;
+		/* The analogue gain register is 1x at 0x80, up to 0x7c0. */
+		gain_ = AnalogueGainLinear{ 1, 0, 0, 128 };
+	}
+};
+REGISTER_CAMERA_SENSOR_HELPER("ov08x40", CameraSensorHelperOv08x40)
+
 class CameraSensorHelperOv2685 : public CameraSensorHelper
 {
 public:

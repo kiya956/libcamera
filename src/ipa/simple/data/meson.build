@@ -2,6 +2,7 @@
 
 conf_files = files([
     'ov02c10.yaml',
+    'ov08x40.yaml',
     'uncalibrated.yaml',
 ])
 
