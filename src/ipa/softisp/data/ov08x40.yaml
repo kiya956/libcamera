@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: CC0-1.0
+%YAML 1.1
+---
+version: 1
+# First-pass tuning, not calibrated against a color chart. No CCM is set
+# because the CCM algorithm is costly and should only be enabled once tuned.
+algorithms:
+  - BlackLevel:
+      # 10-bit black level 64 expressed as a 16-bit value.
+      blackLevel: 4096
+  - Awb:
+  - Adjust:
+  - Agc:
+...
