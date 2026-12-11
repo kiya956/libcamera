@@ -1,0 +1,48 @@
+#!/usr/bin/make -f
+
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+export DEB_CXXFLAGS_MAINT_APPEND = -Wno-error
+
+include /usr/share/dpkg/architecture.mk
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+	dh_auto_configure -- \
+		--libexecdir=lib/${DEB_HOST_MULTIARCH} \
+		-Dpipelines=simple,uvcvideo \
+		-Dipas=simple \
+		-Dv4l2=false \
+		-Dgstreamer=disabled \
+		-Dpycamera=disabled \
+		-Dqcam=disabled \
+		-Dtest=false \
+		-Ddocumentation=disabled \
+		-Dsoftisp-gpu=enabled \
+		-Dlc-compliance=disabled \
+		-Dcam=enabled \
+		-Dcam-output-kms=enabled \
+		-Dcam-output-sdl2=enabled \
+		-Dcam-jpeg=enabled \
+		-Dapps-output-dng=enabled \
+		-Dtracing=enabled \
+		-Dlibdw=enabled \
+		-Dlibunwind=enabled
+
+override_dh_auto_test:
+
+execute_before_dh_install:
+	cp ./obj-${DEB_HOST_GNU_TYPE}/src/apps/ipa-verify/ipa_verify \
+	   debian/tmp/usr/bin/
+	chrpath -d debian/tmp/usr/bin/ipa_verify
+
+override_dh_strip:
+	dh_strip -a
+	MESON_INSTALL_DESTDIR_PREFIX=. ./src/ipa/ipa-sign-install.sh \
+		./obj-${DEB_HOST_GNU_TYPE}/src/ipa-priv-key.pem \
+		debian/libcamera-softisp-ipa/usr/lib/${DEB_HOST_MULTIARCH}/libcamera/ipa/ipa_*.so
+	for IPA_MOD in debian/libcamera-softisp-ipa/usr/lib/*/libcamera/ipa/ipa_*.so; \
+	do \
+	  ./obj-${DEB_HOST_GNU_TYPE}/src/apps/ipa-verify/ipa_verify $${IPA_MOD}; \
+	done

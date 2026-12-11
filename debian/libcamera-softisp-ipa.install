@@ -1,0 +1,4 @@
+usr/lib/*/libcamera/ipa
+usr/lib/*/libcamera/*_ipa_proxy
+usr/share/libcamera
+debian/70-libcamera-softisp.rules usr/lib/udev/rules.d

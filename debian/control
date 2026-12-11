@@ -1,0 +1,86 @@
+Source: libcamera-softisp
+Section: libs
+Priority: optional
+Maintainer: ChunAn Wu <an.wu@canonical.com>
+Build-Depends: debhelper-compat (= 13),
+               libdrm-dev,
+               libdw-dev,
+               libegl-dev,
+               libevent-dev,
+               libgles-dev,
+               libgnutls28-dev,
+               libjpeg-dev,
+               liblttng-ust-dev,
+               libsdl2-dev,
+               libtiff-dev,
+               libudev-dev,
+               libunwind-dev,
+               libyaml-dev,
+               chrpath,
+               meson (>= 1.0.1),
+               openssl,
+               pkgconf,
+               python3-jinja2,
+               python3-ply,
+               python3-yaml
+Standards-Version: 4.7.0
+Homepage: https://libcamera.org/
+Rules-Requires-Root: no
+
+Package: libcamera-softisp
+Architecture: all
+Section: metapackages
+Depends: libcamera-softisp0.7 (>= ${source:Version}),
+         libcamera-softisp-ipa (>= ${source:Version}),
+         libcamera-softisp-tools (>= ${source:Version}),
+         ${misc:Depends}
+Recommends: libspa-0.2-libcamera-softisp
+Conflicts: ipu6-libcamera
+Description: libcamera with software ISP (metapackage)
+ Installs the libcamera 0.7 software ISP stack: the library, IPA modules with
+ sensor tuning, and the cam tool. Install libspa-0.2-libcamera-softisp as well
+ for PipeWire/Chrome camera support.
+ .
+ This stack is mutually exclusive with the libcamera 0.3 + icamhal stack.
+
+Package: libcamera-softisp0.7
+Architecture: linux-any
+Multi-Arch: same
+Depends: ${misc:Depends}, ${shlibs:Depends}
+Recommends: libcamera-softisp-ipa (= ${binary:Version})
+Pre-Depends: ${misc:Pre-Depends}
+Conflicts: libcamera0.3, libcamera0, libcamera-ipa
+Replaces: libcamera0.3
+Description: libcamera with software ISP (shared library)
+ libcamera 0.7 with the "simple" pipeline handler and the software ISP,
+ for raw MIPI sensors such as Intel IPU6 without the vendor camera HAL.
+ .
+ This stack is mutually exclusive with the libcamera 0.3 + icamhal stack.
+
+Package: libcamera-softisp-ipa
+Architecture: linux-any
+Multi-Arch: same
+Depends: ${misc:Depends}, ${shlibs:Depends}
+Conflicts: libcamera-ipa
+Replaces: libcamera-ipa
+Description: libcamera with software ISP (IPA modules and tuning files)
+ IPA modules and sensor tuning data (including ov02c10) for the software ISP.
+
+Package: libcamera-softisp-tools
+Architecture: linux-any
+Multi-Arch: foreign
+Section: video
+Depends: ${misc:Depends}, ${shlibs:Depends}
+Conflicts: libcamera-tools
+Replaces: libcamera-tools
+Description: libcamera with software ISP (tools)
+ The cam command line tool and ipa_verify.
+
+Package: libcamera-softisp-dev
+Architecture: linux-any
+Section: libdevel
+Depends: libcamera-softisp0.7 (= ${binary:Version}), ${misc:Depends}, ${shlibs:Depends}
+Conflicts: libcamera-dev
+Replaces: libcamera-dev
+Description: libcamera with software ISP (development files)
+ Headers and pkg-config files for libcamera 0.7.

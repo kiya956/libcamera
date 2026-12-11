@@ -1,0 +1,39 @@
+libcamera-softisp (0.7.1-0softisp5) noble; urgency=medium
+
+  * Add the ov08x40 sensor helper and a first-pass tuning file (Intel IPU7
+    laptops), so the sensor no longer falls back to uncalibrated gain handling.
+
+ -- ChunAn Wu <an.wu@canonical.com>  Fri, 11 Dec 2026 14:28:39 +0800
+
+libcamera-softisp (0.7.1-0softisp4) noble; urgency=medium
+
+  * Add the libcamera-softisp metapackage pulling in the library, IPA modules
+    and tools.
+
+ -- ChunAn Wu <an.wu@canonical.com>  Fri, 11 Dec 2026 09:22:41 +0800
+
+libcamera-softisp (0.7.1-0softisp3) noble; urgency=medium
+
+  * Build-Depend on libdw, libunwind, lttng-ust, SDL2 and TIFF and enable the
+    matching options explicitly so features aren't silently dropped.
+  * Strip build RUNPATH from the installed ipa_verify.
+  * Ship a udev rule giving the active user access to the system DMA heap,
+    previously provided by ipu6-libcamera.
+
+ -- ChunAn Wu <an.wu@canonical.com>  Mon, 07 Dec 2026 10:40:55 +0800
+
+libcamera-softisp (0.7.1-0softisp2) noble; urgency=medium
+
+  * Build-Depend on libevent-dev and force -Dcam=enabled; cam was silently
+    skipped on the builder, leaving libcamera-softisp-tools without cam.
+
+ -- ChunAn Wu <an.wu@canonical.com>  Mon, 07 Dec 2026 09:57:18 +0800
+
+libcamera-softisp (0.7.1-0softisp1) noble; urgency=medium
+
+  * Package upstream libcamera 0.7.1 with the "simple" pipeline handler and
+    software ISP, as an alternative to libcamera 0.3.2 + icamhal.
+  * Add ov02c10 sensor helper and first-pass tuning file.
+  * Conflicts with the libcamera0.3 stack.
+
+ -- ChunAn Wu <an.wu@canonical.com>  Thu, 03 Dec 2026 15:19:13 +0800

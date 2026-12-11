@@ -1,0 +1,3 @@
+# SoftISP allocates frame buffers from the system DMA heap; let the active-seat
+# user open it on images that don't already grant access.
+SUBSYSTEM=="dma_heap", KERNEL=="system", TAG+="uaccess"
